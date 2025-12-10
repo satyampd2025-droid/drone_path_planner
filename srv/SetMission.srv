@@ -1,0 +1,26 @@
+# SetMission.srv
+# Service to set a new mission (source/destination)
+
+# Request
+float32 goal_n                    # Goal North position (NED)
+float32 goal_e                    # Goal East position (NED)
+float32 goal_d                    # Goal Down position (NED, negative = altitude)
+
+bool use_current_as_start         # Use drone's current position as start
+
+# Optional: explicit start position (if use_current_as_start is false)
+float32 start_n
+float32 start_e
+float32 start_d
+
+# Mission parameters
+float32 cruise_altitude           # Desired cruise altitude (meters, positive)
+float32 max_velocity              # Max velocity (m/s), 0 = use default
+float32 safety_distance           # Min obstacle distance (m), 0 = use default
+
+---
+# Response
+bool success                      # Was mission accepted?
+uint32 mission_id                 # Assigned mission ID
+string message                    # Human readable response
+

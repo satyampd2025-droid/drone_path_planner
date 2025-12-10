@@ -1,0 +1,15 @@
+# GetStatus.srv
+# Service to query current planner status
+
+# Request (empty - just a query)
+---
+# Response
+uint8 state                       # Current planner state (see PlannerStatus.msg)
+uint8 health                      # Current health (see PlannerStatus.msg)
+bool lidar_healthy
+bool position_valid
+bool mission_active
+float32 distance_to_goal
+float32 mission_progress
+string message
+

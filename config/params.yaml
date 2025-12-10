@@ -1,0 +1,25 @@
+# Drone Path Planner Configuration
+# =================================
+
+path_planner_node:
+  ros__parameters:
+    # Altitude settings (meters)
+    cruise_altitude_m: 3.0        # Low cruise so wall (5m) blocks the path
+    max_altitude_m: 200.0         # High limit - drone can climb as needed
+    min_altitude_m: 2.0           # Minimum safe altitude
+    body_clearance_m: 1.0         # Drone body height + safety margin
+
+    # Speed limits (m/s)
+    max_velocity_mps: 5.0         # Maximum horizontal speed
+    cruise_velocity_mps: 4.0      # Normal cruising speed (faster!)
+    slow_velocity_mps: 1.0        # Speed when near obstacles
+    climb_velocity_mps: 2.0       # Vertical climb rate
+
+    # Safety distances (meters)
+    critical_distance_m: 2.0      # Emergency stop - very close!
+    caution_distance_m: 4.0       # Slow down threshold
+    safe_distance_m: 6.0          # Trigger avoidance at this distance
+
+    # Timing
+    waypoint_rate_hz: 10.0        # Waypoint publish rate
+    heartbeat_rate_hz: 1.0        # Status publish rate

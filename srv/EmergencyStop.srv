@@ -1,0 +1,12 @@
+# EmergencyStop.srv
+# Service to trigger emergency stop or resume
+
+# Request
+bool stop                         # true = emergency stop, false = resume
+string reason                     # Reason for stop (for logging)
+
+---
+# Response
+bool success                      # Was command accepted?
+string message                    # Human readable response
+
